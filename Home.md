@@ -37,13 +37,13 @@ The purpose of this application is to process and evaluate data before it is sen
 The user interface is primarily through command line instructions. The majority of these functions are meant to automate the process of the assessment and archival of the data. Each individual module can be run from the command line through an interpreter if the user wants to do a specific task. For example, dep_locfiles can be called from the dep-locate module in order to locate files within a 24 hour period of a given date as long as the files exist and satisfy the search conditions.
 # IV.	Milestones
 1.	Convert dep-locate and its submodules to Python
-a.	dep_locate.csh
-b.	dep_rawfiles.csh
-c.	rawfiles.pro
-d.	dep_locfiles.c  (deprecated)*
-e.	dep_locfiles.csh (deprecated)*
-f.	deimos_find_fcs.csh (deprecated)*
-g.	deimos_find_fcs.pro (deprecated)*
+*	dep_locate.csh
+*	dep_rawfiles.csh
+*	rawfiles.pro
+*	dep_locfiles.c  (deprecated)*
+*	dep_locfiles.csh (deprecated)*
+*	deimos_find_fcs.csh (deprecated)*
+*	deimos_find_fcs.pro (deprecated)*
 *The usefulness of these files became obsolete as dep_locate was developed
 2.	Convert dep-add to Python
 3.	Convert dep-obtain to Python
