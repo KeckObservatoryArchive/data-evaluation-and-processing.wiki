@@ -1,15 +1,16 @@
 # I.	Statement of Goals
-The goal of this project is to consolidate the Data Evaluation and Processing modules into one language: Python. Currently, there are many sub-modules written in C-shell scripting language, Interactive Data Language (IDL), Python, and even C-language that will be converted to Python for easier maintenance and long term support. Converting all the modules to Python would make portability much easier as Python is a core component of most Linux systems. From there, support is as simple as making sure the right libraries are installed and updated. Since the project is being restricted to modules available in Anaconda, this acts as a solid, reproducible code base for the project. The intended audience includes the software team, system administrators, support astronomers, and managerial staff at W.M. Keck Observatory.  
+The intended audience of this document includes the software team, system administrators, support astronomers, and managerial staff at W.M. Keck Observatory (WMKO).  The goal of this project is to consolidate the Data Evaluation and Processing (DEP) modules into one language: Python. Currently, there are many sub-modules written in C-shell scripting language (CSH), Interactive Data Language (IDL), Python, and even C-language (C) that will be converted to Python for easier maintenance and long term support. Converting all the modules to Python would make portability much easier as Python is a core component of most Linux systems. From there, support is as simple as making sure the right libraries are installed and updated. Since the project is being restricted to modules available in Anaconda, a Python Package manager, this acts as a solid, reproducible infrastructure for the project. The conversion of the DEP to Python will also save WKMO money – IDL requires a license to use whereas Python is free. 
 # II.	Functional Description
-The purpose of this application is to process and evaluate data before it is sent off to the Keck Observatory Archive (KOA) at the California Institute of Technology (CIT) data repository. The program will evaluate Flexible Image Transport System (FITS) file headers and stage the files in a directory appropriate for the state of the file. Each raw file processed is renamed with a KOAID consisting of the instrument type, the UT date of capture, and the UT time of capture in microseconds. Any data reduction can also be done during this phase as well. 
+The purpose of this application is to process and evaluate data before it is sent off to the Keck Observatory Archive (KOA) at the California Institute of Technology (CIT) data repository. The program will evaluate Flexible Image Transport System (FITS) file headers and stage the files in a directory appropriate for the state of the file. Each raw file processed is renamed with a KOAID consisting of the instrument type, the Universal Timecode (UT) date of capture, and the UT time of capture in microseconds (i.e. HI.20170123.12345). Any data reduction can also be done during this phase as well. Future implementations will include instrument classes to help further streamline the process.
 ## a.	Functional Requirements
 * Python3 
- * Python 2.x has been discontinued for development, so Python3 will be used 
- * os, logging, time, calendar, shutil 
+* * Python 2.x has been discontinued for development, so Python3 will be used 
+* * os, logging, time, calendar, shutil 
 * Anaconda 
- * A lot of the default packages in Anaconda are not part of the default Py3 installation 
- * numpy, astrop 
- * *nix server environment
+* * A lot of the default packages in Anaconda are not part of the default Py3 installation 
+* * numpy, astropy 
+* nix server environment
+* * o	While python scripts can be run in any environment with a python interpreter and the right packages installed, this project is being developed and tested in a Linux server environment and functionality is not guaranteed in any other environment.
 ## b.	List of Functions
 * data-quality-assessment – Handles the verification and evaluation of the fits files
 * * verification.py – Verifies the instrument, date, and time are all valid
