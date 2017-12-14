@@ -30,12 +30,12 @@ The purpose of this application is to process and evaluate data before it is sen
 * If the servers are unavailable, the application will exit
 * If the application runs into a keyword that is not in a dictionary, the application will exit
 * * FITS files for different instruments contain different keywords, even for the same value
-* * *FRAMENO, FRAMENUM, FILENUM1, FILENUM2, IMGNUM all capture the number of the exposure but are each a part of a different instrument
+* * * FRAMENO, FRAMENUM, FILENUM1, FILENUM2, IMGNUM all capture the number of the exposure but are each a part of a different instrument
 * If an instrument is requested that is not in the list of supported instruments, the application will exit
 * * Python scripts will need to be updated as new instruments are made for the telescopes in order for their data to be archived
 * If a connection is unable to be established with NExScI at CalTech, the data needs to be saved and not wiped from the staging area until NExScI can confirm they received it.
 # III.	User Interface
-The user interface is primarily through command line instructions. The majority of these functions are meant to automate the process of the assessment and archival of the data. Each individual module can be run from the command line through an interpreter if the user wants to do a specific task. For example, dep_locfiles can be called from the dep-locate module in order to locate files within a 24 hour period of a given date as long as the files exist and satisfy the search conditions.
+The user interface is primarily through command line instructions. The majority of these functions are meant to automate the process of the assessment and archival of the data. As a result, the main script is usually called through a scheduled task manager (CRON). However, each individual module can be run from the command line through an interpreter for testing and debugging purposes or if the user wants to do a specific task. For example, listInstrDirs.py can be called from the command line to create all the path directories where a given instrument stores the data it collects.
 # IV.	Milestones
 1.	Convert dep-locate and its submodules to Python
 * *	dep_locate.csh
